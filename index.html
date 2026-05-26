@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aashi ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#040404;
+overflow:hidden;
+color:white;
+}
+
+/* PAGES */
+
+.page{
+position:absolute;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+overflow:hidden;
+}
+
+.page.active{
+display:flex;
+animation:fade 1s ease;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(1.08);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+/* BACKGROUND */
+
+.bg{
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at top,#ff008033,transparent 35%),
+radial-gradient(circle at bottom,#7c3aed33,transparent 35%),
+#040404;
+z-index:-3;
+}
+
+.noise{
+position:absolute;
+inset:0;
+background-image:
+radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
+background-size:40px 40px;
+opacity:.1;
+z-index:-2;
+}
+
+.rings{
+position:absolute;
+width:700px;
+height:700px;
+border-radius:50%;
+border:1px solid rgba(255,255,255,.05);
+animation:rotate 35s linear infinite;
+}
+
+.rings:before,
+.rings:after{
+content:'';
+position:absolute;
+inset:60px;
+border-radius:50%;
+border:1px solid rgba(255,255,255,.04);
+}
+
+.rings:after{
+inset:120px;
+}
+
+@keyframes rotate{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+/* CARD */
+
+.glass{
+width:min(92%,520px);
+padding:40px;
+border-radius:35px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.08);
+box-shadow:
+0 0 40px rgba(255,0,128,.15),
+0 0 100px rgba(124,58,237,.1);
+text-align:center;
+}
+
+/* TEXT */
+
+.title{
+font-family:'Cinzel',serif;
+font-size:3rem;
+line-height:1.3;
+letter-spacing:2px;
+text-shadow:
+0 0 15px rgba(255,105,180,.6);
+}
+
+.sub{
+margin-top:20px;
+line-height:1.9;
+opacity:.85;
+font-size:1rem;
+}
+
+/* BUTTON */
+
+.btn{
+margin-top:25px;
+padding:15px 32px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#ff0080,#7c3aed);
+color:white;
+font-size:1rem;
+cursor:pointer;
+box-shadow:
+0 0 20px rgba(255,0,128,.3);
+transition:.4s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+/* PASSWORD */
+
+input{
+width:100%;
+padding:16px;
+margin-top:20px;
+border:none;
+outline:none;
+border-radius:18px;
+background:rgba(255,255,255,.08);
+color:white;
+font-size:1rem;
+}
+
+/* TIMER */
+
+#countdown{
+font-size:2.2rem;
+margin-top:25px;
+font-weight:700;
+color:#ffd6ef;
+}
+
+/* VIDEO */
+
+video{
+width:100%;
+height:100vh;
+object-fit:cover;
+background:black;
+}
+
+/* FLOATING LIGHTS */
+
+.light{
+position:absolute;
+width:8px;
+height:8px;
+border-radius:50%;
+background:#ff4fa3;
+box-shadow:0 0 15px #ff4fa3;
+animation:float 10s linear infinite;
+opacity:.6;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-120vh);
+}
+}
+
+/* FINAL */
+
+.final-text{
+font-size:3rem;
+font-family:'Cinzel',serif;
+line-height:1.5;
+text-align:center;
+text-shadow:
+0 0 20px rgba(255,105,180,.6);
+}
+
+.small{
+margin-top:20px;
+opacity:.75;
+line-height:1.8;
+}
+
+.hint{
+position:fixed;
+top:20px;
+right:20px;
+padding:10px 16px;
+border-radius:20px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+font-size:.85rem;
+box-shadow:0 0 15px rgba(255,0,128,.3);
+z-index:999;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.title{
+font-size:2.2rem;
+}
+
+.final-text{
+font-size:2.1rem;
+}
+
+#countdown{
+font-size:1.7rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hint">
+🎬 Wear earphones for best experience
+</div>
+
+<!-- TIMER PAGE -->
+
+<section class="page active" id="timerPage">
+
+<div class="bg"></div>
+<div class="noise"></div>
+<div class="rings"></div>
+
+<div class="glass">
+
+<h1 class="title">
+THE NIGHT<br>UNLOCKS ❤️
+</h1>
+
+<p class="sub">
+At exactly midnight...  
+something made only for Aashi will appear ✨
+</p>
+
+<div id="countdown">
+00 : 00 : 00
+</div>
+
+<button class="btn"
+id="enterBtn"
+style="display:none;"
+onclick="openPassword()">
+
+Enter The Secret ✨
+
+</button>
+
+</div>
+
+</section>
+
+<!-- PASSWORD PAGE -->
+
+<section class="page" id="passwordPage">
+
+<div class="bg"></div>
+<div class="noise"></div>
+
+<div class="glass">
+
+<h1 class="title">
+ONE LAST STEP ❤️
+</h1>
+
+<p class="sub">
+Only one person knows this password...
+</p>
+
+<input
+type="password"
+id="pass"
+placeholder="Enter Password">
+
+<button class="btn" onclick="checkPass()">
+Unlock 🎬
+</button>
+
+<p id="wrong" style="margin-top:15px;"></p>
+
+</div>
+
+</section>
+
+<!-- VIDEO PAGE -->
+
+<section class="page" id="videoPage">
+
+<div class="bg"></div>
+<div class="noise"></div>
+
+<video
+id="mainVideo"
+controls>
+
+<source src="aashi.mp4" type="video/mp4">
+
+</video>
+
+</section>
+
+<!-- FINAL PAGE -->
+
+<section class="page" id="finalPage">
+
+<div class="bg"></div>
+<div class="noise"></div>
+<div class="rings"></div>
+
+<div class="glass">
+
+<h1 class="final-text">
+More Things<br>Are Waiting ❤️
+</h1>
+
+<p class="small">
+This wasn't the surprise...  
+this was just the beginning ✨
+</p>
+
+<button class="btn"
+onclick="location.reload()">
+
+Replay Again ❤️
+
+</button>
+
+</div>
+
+</section>
+
+<script>
+
+/* PAGE SWITCH */
+
+function showPage(id){
+
+document.querySelectorAll('.page')
+.forEach(p=>p.classList.remove('active'));
+
+document.getElementById(id)
+.classList.add('active');
+
+}
+
+/* TIMER */
+
+const target =
+new Date("May 28, 2026 00:00:00").getTime();
+
+const countdown = setInterval(()=>{
+
+const now = new Date().getTime();
+
+const distance = target - now;
+
+const h = Math.floor(
+(distance%(1000*60*60*24))
+/(1000*60*60)
+);
+
+const m = Math.floor(
+(distance%(1000*60*60))
+/(1000*60)
+);
+
+const s = Math.floor(
+(distance%(1000*60))
+/1000
+);
+
+document.getElementById("countdown")
+.innerHTML =
+`${h}h : ${m}m : ${s}s`;
+
+if(distance<=0){
+
+clearInterval(countdown);
+
+document.getElementById("countdown")
+.innerHTML =
+"✨ It's Time ✨";
+
+document.getElementById("enterBtn")
+.style.display="inline-block";
+
+}
+
+},1000);
+
+/* PASSWORD */
+
+function openPassword(){
+
+showPage('passwordPage');
+
+}
+
+function checkPass(){
+
+const pass =
+document.getElementById('pass').value;
+
+if(pass==="1028"){
+
+showPage('videoPage');
+
+const vid =
+document.getElementById('mainVideo');
+
+vid.play();
+
+}else{
+
+document.getElementById('wrong')
+.innerHTML =
+"Wrong Password 😭";
+
+}
+
+}
+
+/* VIDEO END */
+
+const vid =
+document.getElementById('mainVideo');
+
+vid.onended = ()=>{
+
+showPage('finalPage');
+
+};
+
+/* FLOATING LIGHTS */
+
+function createLights(){
+
+setInterval(()=>{
+
+const light =
+document.createElement('div');
+
+light.classList.add('light');
+
+light.style.left =
+Math.random()*100+'vw';
+
+light.style.animationDuration =
+(Math.random()*8+5)+'s';
+
+document.body.appendChild(light);
+
+setTimeout(()=>{
+light.remove();
+},13000);
+
+},400);
+
+}
+
+createLights();
+
+</script>
+
+</body>
+</html>
